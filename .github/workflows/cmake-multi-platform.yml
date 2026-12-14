@@ -49,7 +49,7 @@ jobs:
             platform: aarch64
             container: quay.io/pypa/manylinux_2_28_aarch64:latest
           - os: macos
-            runs-on: macos-14
+            runs-on: macos-26
             toolchain: clang
             c_compiler: clang
             cpp_compiler: clang++
