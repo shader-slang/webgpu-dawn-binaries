@@ -38,6 +38,12 @@ set(DAWN_BUILD_SAMPLES OFF)
 set(DAWN_USE_GLFW OFF)
 set(DAWN_BUILD_PROTOBUF OFF)
 set(DAWN_FETCH_DEPENDENCIES ON)
+# By default Dawn loads system libraries such as vulkan-1.dll with
+# LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, which fails with ERROR_INVALID_PARAMETER for the
+# bare library name, so the Vulkan backend cannot be loaded. Load them from System32.
+if (WIN32)
+  set(DAWN_FORCE_SYSTEM_COMPONENT_LOAD ON)
+endif ()
 set(TINT_BUILD_CMD_TOOLS OFF)
 set(TINT_BUILD_SAMPLES OFF)
 set(TINT_BUILD_DOCS OFF)
@@ -60,7 +66,9 @@ target_sources(dawn INTERFACE
   FILE_SET dawn_webgpu_header
   TYPE HEADERS
   BASE_DIRS "${dawn_BINARY_DIR}/gen/include"
-  FILES "${dawn_BINARY_DIR}/gen/include/dawn/webgpu.h")
+  FILES
+    "${dawn_BINARY_DIR}/gen/include/dawn/webgpu.h"
+    "${dawn_BINARY_DIR}/gen/include/dawn/dawn_version.h")
 target_compile_definitions(dawn
   PUBLIC "WGPU_SHARED_LIBRARY")
 target_compile_definitions(dawn
