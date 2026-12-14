@@ -60,7 +60,9 @@ target_sources(dawn INTERFACE
   FILE_SET dawn_webgpu_header
   TYPE HEADERS
   BASE_DIRS "${dawn_BINARY_DIR}/gen/include"
-  FILES "${dawn_BINARY_DIR}/gen/include/dawn/webgpu.h")
+  FILES
+    "${dawn_BINARY_DIR}/gen/include/dawn/webgpu.h"
+    "${dawn_BINARY_DIR}/gen/include/dawn/dawn_version.h")
 target_compile_definitions(dawn
   PUBLIC "WGPU_SHARED_LIBRARY")
 target_compile_definitions(dawn
